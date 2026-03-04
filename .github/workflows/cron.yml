@@ -10,5 +10,5 @@ jobs:
         steps:
             - name: Call Update API
               run: |
-                  curl -X GET "https://tu-proyecto.vercel.app/api/update" \
+                  curl -X GET "https://ia-market-dashboard.vercel.app/api/update" \
                   -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
