@@ -1,0 +1,14 @@
+name: Update Market Data Cron
+on:
+    schedule:
+        - cron: '0 * * * *'
+    workflow_dispatch:
+
+jobs:
+    update_data:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Call Update API
+              run: |
+                  curl -X GET "https://tu-proyecto.vercel.app/api/update" \
+                  -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
